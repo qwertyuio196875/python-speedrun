@@ -2,7 +2,7 @@
   "name": "python-speedrun",
   "private": true,
   "version": "1.0.0",
-  "description": "面向零基础的 Python 教程（从第一行代码开始的 30 小时课程，主线做出命令行小工具，进阶选修直通 AI 应用开发）",
+  "description": "面向 Python 后端开发 + AI Agent 开发求职者的面试八股速查与背诵库",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,6 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "element-plus": "^2.9.7",
     "pinia": "^3.0.1",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"

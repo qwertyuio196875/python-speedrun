@@ -6,7 +6,9 @@
         <span class="t" v-if="title">{{ title }}</span>
       </div>
       <div class="code-actions">
-        <button v-if="runnable" class="code-btn run" @click="run">▶ 运行</button>
+        <button v-if="runnable" class="code-btn run" @click="run">
+          <Icon name="play" :size="11" />运行
+        </button>
         <button class="code-btn" @click="copy">{{ copied ? '已复制' : '复制' }}</button>
         <button v-if="editable && !editing" class="code-btn" @click="startEdit">编辑</button>
         <template v-if="editing">
@@ -16,16 +18,21 @@
       </div>
     </div>
 
-    <textarea
-      v-if="editing"
-      ref="editorRef"
-      v-model="draft"
-      class="code-editor"
-      spellcheck="false"
-      :rows="editorRows"
-      @keydown.tab.prevent="insertTab"
-    />
-    <pre v-else class="code-body" v-html="highlighted" />
+    <div class="code-main">
+      <div v-if="!editing && lineNumbers" class="code-gutter" aria-hidden="true">
+        <span v-for="n in lineCount" :key="n">{{ n }}</span>
+      </div>
+      <textarea
+        v-if="editing"
+        ref="editorRef"
+        v-model="draft"
+        class="code-editor"
+        spellcheck="false"
+        :rows="editorRows"
+        @keydown.tab.prevent="insertTab"
+      />
+      <pre v-else class="code-body" v-html="highlighted" />
+    </div>
 
     <div v-if="running || result !== null" class="terminal">
       <span class="term-label">>>> 运行输出</span>
@@ -41,9 +48,9 @@
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
-import { ElMessage } from 'element-plus'
 import { highlight } from '../utils/highlight.js'
 import RichText from './RichText.vue'
+import Icon from './Icon.vue'
 
 const props = defineProps({
   code: { type: String, default: '' },
@@ -56,6 +63,8 @@ const props = defineProps({
   runnable: { type: Boolean, default: true },
   /** 传入后，编辑内容会按此 key 草稿保存在 localStorage */
   storageKey: { type: String, default: '' },
+  /** 行号列：静态代码块展示用，编辑态自动隐藏 */
+  lineNumbers: { type: Boolean, default: true },
 })
 
 const LANG_LABEL = { python: 'Python', json: 'JSON', bash: 'Shell', text: 'Text' }
@@ -71,6 +80,7 @@ const editorRef = ref(null)
 const draftKey = computed(() => (props.storageKey ? `py-speedrun-draft:${props.storageKey}` : ''))
 
 const highlighted = computed(() => highlight(draft.value, props.lang))
+const lineCount = computed(() => draft.value.split('\n').length)
 const editorRows = computed(() => Math.min(30, Math.max(3, draft.value.split('\n').length + 1)))
 const edited = computed(() => draft.value !== props.code)
 
@@ -133,7 +143,6 @@ async function copy() {
     document.body.removeChild(el)
   }
   copied.value = true
-  ElMessage({ message: '代码已复制', type: 'success', duration: 1200 })
   setTimeout(() => (copied.value = false), 1200)
 }
 
@@ -162,15 +171,15 @@ function run() {
 .code-note {
   padding: 8px 14px 10px;
   border-top: 1px solid var(--code-border);
-  background: rgba(0, 0, 0, 0.03);
-  color: #64748b;
-  font-size: 12.5px;
+  background: var(--code-note-bg);
+  color: var(--code-note-fg);
+  font-size: 12px;
   line-height: 1.65;
 }
 
 .code-note :deep(.inline-code) {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--surface-3);
   border-color: transparent;
-  color: #1f2937;
+  color: var(--text-strong);
 }
 </style>

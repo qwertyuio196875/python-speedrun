@@ -1,21 +1,12 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title Python Zero-Basis Course Launcher
+title Python Backend ^& AI Agent Interview Bank
 
-rem ============================================================
-rem  Python Zero-Basis Course - local learning platform launcher.
-rem  Double-click this file to start the dev server and open the browser.
-rem  Stop the server: close this window, or press Ctrl+C.
-rem ============================================================
+rem Start the local dev server and open the browser.
+rem This project uses port 5273 (vite.config.js) so it never clashes with other local projects.
+rem Stop the server: close this window, or press Ctrl+C.
 
-set "PORT=5173"
-
-rem 1) If a server is already running on the port, just open the browser
->nul 2>&1 netstat -ano | findstr /C:":%PORT%" | findstr /C:"LISTENING"
-if not errorlevel 1 goto open
-
-rem 2) Install deps on first run
 if exist "node_modules" goto start
 echo [Setup] First run - installing dependencies, please wait...
 call npm install
@@ -24,20 +15,15 @@ if errorlevel 1 goto installdie
 :start
 echo.
 echo ============================================================
-echo    Python Zero-Basis Course
-echo    Starting local server... browser will open automatically.
-echo    If it does not, visit  http://127.0.0.1:%PORT%
-echo    Phone access: scan the QR code shown below.
-echo    Stop server: close this window or press Ctrl+C.
+echo    Python Backend ^& AI Agent Interview Bank
+echo    Starting local server, the browser will open by itself.
+echo    If it does not, open the address printed below.
+echo    Phone: scan the QR code (same Wi-Fi as this PC).
+echo    Stop: close this window, or press Ctrl+C.
 echo ============================================================
 echo.
 
 call npm run dev -- --open
-goto done
-
-:open
-echo [Launcher] Server already running - opening browser...
-start "" "http://127.0.0.1:%PORT%"
 goto done
 
 :installdie
